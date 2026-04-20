@@ -1,0 +1,150 @@
+AI Transcript – Compliance Control Evaluation
+
+----------------------------------------
+PROMPT 1 (Interrogate):
+Act as a Senior Auditor. I am evaluating a control: "Records must contain a complete and usable physical address."
+
+Attached is the dataset.
+Please classify each record as Compliant, Non-Compliant, or Ambiguous.
+Go beyond checking for empty fields and assess whether the address represents a usable physical location (e.g., evaluate values like 'Suite 300' or vague descriptions like 'Somewhere in SF').
+Provide clear, audit-friendly reasoning for any Non-Compliant or Ambiguous classifications.
+Please present the output in a structured format with columns: record_id, classification, and reasoning.
+
+RESPONSE:
+Here’s the classification in the requested format.
+
+record_id
+
+classification
+
+reasoning
+
+1
+
+Compliant
+
+Contains a specific street address and city/state. Although ZIP is not provided, the address appears to represent a usable physical location.
+
+2
+
+Non-Compliant
+
+“Somewhere in San Francisco” is vague and does not identify a specific physical location that could be reliably used or validated.
+
+3
+
+Compliant
+
+Contains a specific street number, street name, city/state abbreviation, and ZIP code. Represents a usable physical location.
+
+4
+
+Compliant
+
+Contains a specific street address, city, state, and ZIP code. Formatting is informal, but the address still appears complete and usable.
+
+5
+
+Compliant
+
+Contains a specific street address, city, state, and ZIP code. Represents a usable physical location.
+
+6
+
+Non-Compliant
+
+“PO Box 1447 San Mateo CA 94401” is a mailing address, not a physical address. It does not identify a physical location.
+
+7
+
+Compliant
+
+Contains a street number, street name, suite number, city, and state. ZIP is missing, but the address still identifies a specific physical premises.
+
+8
+
+Non-Compliant
+
+“Unknown” is not a usable physical address and provides no locational value.
+
+9
+
+Non-Compliant
+
+Address field is blank, so no physical location is provided.
+
+10
+
+Non-Compliant
+
+“N/A” indicates the absence of an address rather than a usable physical location.
+
+11
+
+Ambiguous
+
+“12 Oak St” appears to be a street address, but it lacks city, state, and ZIP. It may refer to a real location, but it is not complete enough to be reliably used.
+
+12
+
+Non-Compliant
+
+“NA” indicates no address was provided and does not represent a physical location.
+
+13
+
+Non-Compliant
+
+“Suite 300” is only a sub-location/unit reference and does not identify a complete physical address on its own.
+
+14
+
+Compliant
+
+Contains a specific street address, city, state, and ZIP code. Represents a usable physical location.
+
+15
+
+Non-Compliant
+
+“Remote” describes a work arrangement, not a physical address.
+
+16
+
+Non-Compliant
+
+“N.A” indicates no usable address was provided and does not represent a physical location.
+
+A simple summary of the results:
+
+Compliant: 7
+Non-Compliant: 8
+Ambiguous: 1
+
+
+If you want, I can also turn this into a CSV-ready output or give you a second pass with stricter criteria where missing ZIP codes are treated as ambiguous.
+
+----------------------------------------
+PROMPT 2 (Root Cause Analysis):
+Based on the classifications above, what failure patterns do you observe?
+
+Do these issues suggest gaps in:
+- input validation (system logic),
+- user behavior (intentional or unintentional),
+- or data collection processes?
+
+Explain the likely root causes clearly.
+
+RESPONSE:
+[AI response]
+
+----------------------------------------
+PROMPT 3 (Risk Assessment):
+Based on this dataset, how would you assess the overall effectiveness of this control?
+Would you consider this control to be operating effectively based on the observed data?
+What specific risks could arise from the types of failures identified (e.g., KYC gaps, service delivery issues, or regulatory non-compliance)?
+
+----------------------------------------
+PROMPT 4 (Remediation):
+What edge cases or ambiguous entries (such as PO Boxes or non-physical values) would require clearer policy definition?
+What improvements or automated validation checks would you recommend to reduce these issues at the point of data capture (e.g., required fields, format validation, or external verification)?
